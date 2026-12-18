@@ -39,6 +39,7 @@ import com.tachibana.downloader.core.system.SystemFacade;
 import com.tachibana.downloader.core.utils.DateUtils;
 import com.tachibana.downloader.core.utils.Utils;
 
+import java.io.BufferedOutputStream;
 import java.io.FileDescriptor;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -78,11 +79,12 @@ class PieceThreadImpl extends Thread implements PieceThread
     @SuppressWarnings("unused")
     private static final String TAG = PieceThreadImpl.class.getSimpleName();
 
-    private static final int DEFAULT_BUFFER_SIZE = 8192;
+    private static final int DEFAULT_BUFFER_SIZE = 131072; /* 128 KiB */
+    private static final int WRITE_BUFFER_SIZE = 262144; /* 256 KiB */
     /* The minimum amount of progress that has to be done before the progress bar gets updated */
     private static final int DEFAULT_MIN_PROGRESS_STEP = 65536;
     /* The minimum amount of time that has to elapse before the progress bar gets updated, ms */
-    private static final long MIN_PROGRESS_TIME = 2000;
+    private static final long MIN_PROGRESS_TIME = 1000;
     private static final long MILLIS_IN_SEC = 1000;
 
     private DownloadPiece piece;
@@ -106,8 +108,10 @@ class PieceThreadImpl extends Thread implements PieceThread
 
     private FileDescriptor outFd;
     private FileOutputStream fout;
+    private BufferedOutputStream bout;
     private InputStream in;
     private FileDescriptorWrapper fdWrapper;
+    private int cachedSpeedLimitBytes = 0;
 
     public PieceThreadImpl(@NonNull UUID infoId,
                            int pieceIndex,
@@ -398,6 +402,7 @@ class PieceThreadImpl extends Thread implements PieceThread
 
                 /* Move into place to begin writing */
                 fs.seek(fout, piece.curBytes);
+                bout = new BufferedOutputStream(fout, WRITE_BUFFER_SIZE);
 
             } catch (IOException e) {
                 return new StopRequest(STATUS_FILE_ERROR, e);
@@ -407,11 +412,13 @@ class PieceThreadImpl extends Thread implements PieceThread
              * Start streaming data, periodically watch for pause/cancel
              * commands and checking disk space as needed.
              */
-            return transferData(in, fout, outFd);
+            return transferData(in, bout);
 
         } finally {
             fs.closeQuietly(in);
             try {
+                if (bout != null)
+                    bout.flush();
                 if (fout != null)
                     fout.flush();
                 if (outFd != null)
@@ -420,7 +427,9 @@ class PieceThreadImpl extends Thread implements PieceThread
             } catch (IOException e) {
                 /* Ignore */
             } finally {
+                fs.closeQuietly(bout);
                 fs.closeQuietly(fout);
+                bout = null;
                 fout = null;
                 outFd = null;
                 in = null;
@@ -434,17 +443,17 @@ class PieceThreadImpl extends Thread implements PieceThread
      * net response to the destination file
      */
 
-    private StopRequest transferData(InputStream in, FileOutputStream fout, FileDescriptor outFd)
+    private StopRequest transferData(InputStream in, BufferedOutputStream bout)
     {
         byte[] buffer = new byte[DEFAULT_BUFFER_SIZE];
+        cachedSpeedLimitBytes = pref.speedLimit() * 1024;
         while (true) {
             StopRequest ret;
             if ((ret = checkCancel()) != null)
                 return ret;
 
             int byteCount;
-            int speedLimit = pref.speedLimit();
-            int speedLimitBytes = speedLimit * 1024;
+            int speedLimitBytes = cachedSpeedLimitBytes;
 
             try {
                 int len = speedLimitBytes != 0 && speedLimitBytes < DEFAULT_BUFFER_SIZE ?
@@ -460,10 +469,10 @@ class PieceThreadImpl extends Thread implements PieceThread
                 break;
 
             try {
-                fout.write(buffer, 0, byteCount);
+                bout.write(buffer, 0, byteCount);
 
                 piece.curBytes += byteCount;
-                if ((ret = updateProgress(outFd, speedLimitBytes)) != null)
+                if ((ret = updateProgress(bout, speedLimitBytes)) != null)
                     return ret;
 
             } catch (IOException e) {
@@ -510,13 +519,14 @@ class PieceThreadImpl extends Thread implements PieceThread
         }
     }
 
-    private StopRequest updateProgress(FileDescriptor outFd, int speedLimitBytes) throws IOException
+    private StopRequest updateProgress(BufferedOutputStream bout, int speedLimitBytes) throws IOException
     {
         long now = DateUtils.elapsedRealtime();
         long currentBytes = piece.curBytes;
 
         final long sampleDelta = now - speedSampleStart;
         if (sampleDelta > 500) {
+            cachedSpeedLimitBytes = pref.speedLimit() * 1024;
             long sampleSpeed = ((currentBytes - speedSampleBytes) * 1000) / sampleDelta;
             if (piece.speed == 0)
                 piece.speed = sampleSpeed;
@@ -533,11 +543,7 @@ class PieceThreadImpl extends Thread implements PieceThread
                 speedLimitBytes :
                 DEFAULT_MIN_PROGRESS_STEP;
         if (bytesDelta > minProgressStep && timeDelta > MIN_PROGRESS_TIME) {
-            /*
-             * sync() to ensure that current progress has been flushed to disk,
-             * so we can always resume based on latest database information
-             */
-            outFd.sync();
+            bout.flush();
 
             StopRequest ret;
             if ((ret = writeToDatabaseOrCancel()) != null)

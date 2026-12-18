@@ -28,6 +28,7 @@ import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.work.Data;
 import androidx.work.OneTimeWorkRequest;
 import androidx.work.WorkManager;
@@ -652,11 +653,13 @@ public class DownloadEngine {
             /* Ignore non-registered receiver */
         }
         if (customBatteryControl) {
-            appContext.registerReceiver(powerReceiver, PowerReceiver.getCustomFilter());
+            ContextCompat.registerReceiver(appContext, powerReceiver, PowerReceiver.getCustomFilter(),
+                    ContextCompat.RECEIVER_NOT_EXPORTED);
             /* Custom receiver doesn't send sticky intent, reschedule manually */
             rescheduleDownloads();
         } else if (batteryControl || onlyCharging) {
-            appContext.registerReceiver(powerReceiver, PowerReceiver.getFilter());
+            ContextCompat.registerReceiver(appContext, powerReceiver, PowerReceiver.getFilter(),
+                    ContextCompat.RECEIVER_NOT_EXPORTED);
         }
     }
 
@@ -671,7 +674,8 @@ public class DownloadEngine {
             /* Ignore non-registered receiver */
         }
         if (unmeteredOnly || roaming)
-            appContext.registerReceiver(connectionReceiver, ConnectionReceiver.getFilter());
+            ContextCompat.registerReceiver(appContext, connectionReceiver, ConnectionReceiver.getFilter(),
+                    ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 
     private boolean checkStopDownloads() {

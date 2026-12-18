@@ -10,5 +10,5 @@
     android:transitionName="actionBar"
     app:popupTheme="?attr/popupTheme"
     android:elevation="@dimen/toolbar_elevation"
-    android:theme="@style/ThemeOverlay.MaterialComponents.ActionBar"
+    android:theme="?attr/actionBarTheme"
     android:focusable="true" />

@@ -48,8 +48,9 @@ public class SettingsRepositoryImpl implements SettingsRepository
         /* Appearance settings */
         static int theme(@NonNull Context context)
         {
-            return Integer.parseInt(context.getString(R.string.pref_theme_light_value));
+            return Integer.parseInt(context.getString(R.string.pref_theme_dark_value));
         }
+        static final boolean dynamicColors = true;
         static final boolean progressNotify = true;
         static final boolean finishNotify = true;
         static final boolean pendingNotify = true;
@@ -151,6 +152,21 @@ public class SettingsRepositoryImpl implements SettingsRepository
     public void theme(int val) {
         pref.edit()
                 .putInt(appContext.getString(R.string.pref_key_theme), val)
+                .apply();
+    }
+
+    @Override
+    public boolean dynamicColors()
+    {
+        return pref.getBoolean(appContext.getString(R.string.pref_key_dynamic_colors),
+                Default.dynamicColors);
+    }
+
+    @Override
+    public void dynamicColors(boolean val)
+    {
+        pref.edit()
+                .putBoolean(appContext.getString(R.string.pref_key_dynamic_colors), val)
                 .apply();
     }
 

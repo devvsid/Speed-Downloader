@@ -51,6 +51,7 @@ import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.tachibana.downloader.R;
 import com.tachibana.downloader.core.exception.FileAlreadyExistsException;
 import com.tachibana.downloader.core.exception.FreeSpaceException;
@@ -340,7 +341,7 @@ public class DownloadDetailsDialog extends DialogFragment
 
     private void initAlertDialog(View view)
     {
-        alert = new AlertDialog.Builder(activity)
+        alert = new MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.download_details)
                 .setPositiveButton(R.string.close, null)
                 .setNegativeButton(R.string.apply, null)

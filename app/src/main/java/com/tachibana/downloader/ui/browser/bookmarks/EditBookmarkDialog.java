@@ -40,6 +40,7 @@ import androidx.databinding.DataBindingUtil;
 import androidx.fragment.app.DialogFragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.tachibana.downloader.R;
 import com.tachibana.downloader.core.model.data.entity.BrowserBookmark;
 import com.tachibana.downloader.databinding.DialogEditBookmarkBinding;
@@ -162,7 +163,7 @@ public class EditBookmarkDialog extends DialogFragment
             }
         });
 
-        alert = new AlertDialog.Builder(activity)
+        alert = new MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.browser_edit_bookmark)
                 .setPositiveButton(R.string.apply, null)
                 .setNegativeButton(R.string.cancel, null)

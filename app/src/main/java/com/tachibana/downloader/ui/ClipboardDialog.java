@@ -29,6 +29,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.DialogFragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.tachibana.downloader.R;
 import com.tachibana.downloader.core.utils.Utils;
 
@@ -107,7 +108,7 @@ public class ClipboardDialog extends DialogFragment
         if (activity == null)
             activity = (AppCompatActivity)getActivity();
 
-        AlertDialog.Builder dialogBuilder = new AlertDialog.Builder(activity)
+        MaterialAlertDialogBuilder dialogBuilder = new MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.clipboard)
                 .setNegativeButton(R.string.cancel, (dialog, which) -> dialog.dismiss());
 

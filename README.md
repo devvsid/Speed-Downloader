@@ -1,92 +1,70 @@
-[![Releases](https://img.shields.io/github/downloads/TachibanaGeneralLaboratories/download-navi/total.svg)](https://github.com/TachibanaGeneralLaboratories/download-navi/releases)
-[![Crowdin](https://d322cqt584bo4o.cloudfront.net/download-navi/localized.svg)](https://crowdin.com/project/download-navi)
-[![Matrix Room](https://img.shields.io/matrix/download-navi:matrix.org?label=Matrix%20Room)](https://matrix.to/#download-navi:matrix.org)
-[![Chat - Telegram](https://img.shields.io/badge/chat-Telegram-blue.svg)](https://t.me/DownloadNavi)
-[<img alt="Coverity Scan Build Status" src="https://scan.coverity.com/projects/20752/badge.svg">](https://scan.coverity.com/projects/download-navi)
+[![Releases](https://img.shields.io/github/downloads/devvsid/download-navi/total.svg)](https://github.com/devvsid/download-navi/releases)
 
-Download Navi
+Download Navi +
 =====================
 
-![Download Navi](fastlane/metadata/android/en-US/images/featureGraphic.png)
+**Download Navi +** is an enhanced fork of [Download Navi](https://github.com/TachibanaGeneralLaboratories/download-navi) (originally created by Yaroslav Pronin / Tachibana General Laboratories, LLC) featuring a modern **Material Design 3** interface, **Dark Theme** by default, **Material You** dynamic colors, **high-speed download optimizations**, and **modern/future Android compatibility**.
 
-[<img alt="Get it on F-Droid" height="80" src="https://tachibanagenerallaboratories.github.io/images/badges/F-Droid/get-it-on.png">](https://f-droid.org/en/packages/com.tachibana.downloader/)
-[<img alt="Get it on OpenAPK" height="80" src="https://www.openapk.net/images/openapk-badge.png">](https://www.openapk.net/download-navi/com.tachibana.downloader/)
-[<img alt="Get it on GitHub" height="80" src="https://tachibanagenerallaboratories.github.io/images/badges/GitHub/get-it-on-github.png">](https://github.com/TachibanaGeneralLaboratories/download-navi/releases)
-[<img alt="Direct APK Download" height="80" src="https://tachibanagenerallaboratories.github.io/images/badges/Direct%20Download/direct-apk-download.png">](https://proninyaroslav.ru/ftp/download_navi/)
+[<img alt="Get it on GitHub" height="80" src="https://tachibanagenerallaboratories.github.io/images/badges/GitHub/get-it-on-github.png">](https://github.com/devvsid/download-navi/releases)
 
-Download Navi is a free and Open Source download manager for Android 4.4+.
+## What's New in Download Navi +
 
-## 📋 Features
+ - **Dark Theme & Material Design 3 (MD3)**: Dark theme enabled by default across the app, Material 3 components, rounded cards & dialogs, and optional **Material You** dynamic wallpaper colors (Android 12+).
+ - **Faster File Downloads**:
+   - Multi-part downloading enabled by default (8 parallel pieces) with automatic size-based scaling
+   - 128 KiB read buffer + 256 KiB buffered disk writes + eliminated mid-download `fsync` stalls
+   - Shared TLS socket factory with TLS 1.3 and session resumption support
+ - **Future-Proof Android Compatibility**:
+   - Updated to Android 14+ (`targetSdkVersion 34`) with `dataSync` foreground service declarations, `ContextCompat.registerReceiver` flags, fixed runtime permissions on Android 13+, and no `maxSdkVersion` upper ceiling.
+ - **GitHub Actions Releases**:
+   - Release APKs are built, tested, and published exclusively via GitHub Actions.
 
- - Free and Open Source software (FOSS)
- - Material Design
- - Multiple themes (Light, Dark, Black)
- - Android TV support
- - Chrome OS support
+## Features
+
+ - Free and Open Source software (FOSS, GPLv3)
+ - Material Design 3 + Material You (Dynamic Colors)
+ - Multiple themes (Dark default, Black AMOLED, Light)
+ - Android TV & Chrome OS support
  - Pause and resume downloads
- - Browsers support
  - Built-in browser
  - Simultaneous downloads (default 3)
- - Multi part downloading (max 16)
+ - Multi-part downloading (default 8, max 256)
  - Download files in background
  - Unmetered connections only support (ex. Wi-Fi)
- - Roaming controls
- - User agent controls
+ - Roaming & user-agent controls
  - Calculate hash value (MD5 & SHA-256)
- - Power Management and battery control
- - Various automatic actions after finishing download
+ - Power management and battery control
  - Speed limit
- - [Android 8.0+] Auto-uncompress archive. Archiver formats: zip, tar, 7z, ar, cpio, dump. Compressor formats: gzip, bzip2, xz, lzma, Pack200, DEFLATE, DEFLATE64, Z
+ - [Android 8.0+] Auto-uncompress archives (`zip`, `tar`, `7z`, `ar`, `cpio`, `dump`, `gzip`, `bzip2`, `xz`, `lzma`, etc.)
 
-## Donation
+## Credits & Attribution
 
-If you like Download Navi you can support developer with these methods. If you have problems with payment or you want to donate in another way, contact me: `proninyaroslav@mail.ru`. Thank you!
+Download Navi + is built upon the work of the original Download Navi authors and contributors:
 
- - **Bitcoin**: `12isaLkH8nZ4DkFguVFeYrGHqQi7EEgUrM `
- - **USDT TRC20**: `TK79fzUYwRtmANuLjk1Zzhz3hjTaFQbxfg`
- - **Monero**: `48j4Mo7J7t51EeBf35Lpdmehmi9chUwzSXxHrnjpRJ6fPQafPWvSCdFafw3rA5ZRWievfYEDToNso8VppbJf2RVH9cdZmHa`
- - **PayPal**: [paypal.me/YaroslavPronin](https://paypal.me/YaroslavPronin)
- - **YooMoney (ЮMoney)**: `410011738561939`
- - **Patreon**: [patreon.com/YaroslavPronin](https://patreon.com/YaroslavPronin)
- - **Boosty**: [boosty.to/yaroslavpronin/donate](https://boosty.to/yaroslavpronin/donate)
- - **Amazon.com eGift Cards**: just choose your amount and type e-mail `proninyaroslav@mail.ru`
-in the gift card details [smile.amazon.com/gp/product/B004LLIKVU](https://smile.amazon.com/gp/product/B004LLIKVU)
- - **Liberapay**: [![liberapay](https://liberapay.com/assets/widgets/donate.svg)](https://liberapay.com/proninyaroslav/donate)
-
-## 🌍 Translations
-
-Help translate the app at [Hosted Weblate](https://hosted.weblate.org/engage/download-navi/)
-
-![languages](https://hosted.weblate.org/widgets/download-navi/-/multi-auto.svg)
-
-## 🎉 Contributors
-
-Please see [CONTRIBUTING.md](CONTRIBUTING.md)
-
-#### Developers
-
-* [Yaroslav Pronin](https://github.com/proninyaroslav)
+#### Original Project & Developers
+* [TachibanaGeneralLaboratories/download-navi](https://github.com/TachibanaGeneralLaboratories/download-navi)
+* [Yaroslav Pronin](https://github.com/proninyaroslav) — Original Author & Lead Developer (Tachibana General Laboratories, LLC)
 
 #### Logo
-
 * [Patryk Goworowski](https://github.com/Gowsky)
 
-## Screenshots
+#### Fork Maintainer (Download Navi +)
+* [devvsid](https://github.com/devvsid)
 
-![phone](/art/screenshots/phone.png) ![phone dark](/art/screenshots/phone_dark.png) ![tablet](/art/screenshots/tablet.png)
+## Privacy Policy
 
-## 🔒 Privacy Policy
+Please see the [privacy policy](PRIVACY.md).
 
-Please see our [privacy policy](PRIVACY.md).
+## License
 
-## 📄 License
+[![Large GPLv3 logo with "Free as in Freedom"](https://www.gnu.org/graphics/gplv3-with-text-136x68.png)](http://www.gnu.org/licenses/gpl-3.0.en.html)
 
-[![Large GPLv3 logo with “Free as in Freedom”](https://www.gnu.org/graphics/gplv3-with-text-136x68.png)](http://www.gnu.org/licenses/gpl-3.0.en.html)
+    Copyright (C) 2018-2022 Tachibana General Laboratories, LLC
+    Copyright (C) 2018-2022 Yaroslav Pronin <proninyaroslav@mail.ru>
+    Copyright (C) 2026 devvsid (Download Navi + fork enhancements)
 
-    Copyright (C) 2018, 2019 Tachibana General Laboratories, LLC
-    Copyright (C) 2018, 2019 Yaroslav Pronin <proninyaroslav@mail.ru>
-    This file is part of Download Navi.
-    Download Navi is free software: you can redistribute it and/or modify
+    This file is part of Download Navi +.
+    Download Navi + is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
     the Free Software Foundation, either version 3 of the License, or
     (at your option) any later version.

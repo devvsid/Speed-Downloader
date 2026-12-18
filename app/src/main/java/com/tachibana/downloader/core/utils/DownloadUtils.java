@@ -32,6 +32,7 @@ import org.mozilla.universalchardet.UniversalDetector;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -362,7 +363,7 @@ public class DownloadUtils {
                 stream.write(Integer.parseInt(symbol.substring(1), 16));
             } else {
                 try {
-                    stream.write(symbol.getBytes());
+                    stream.write(symbol.getBytes(StandardCharsets.UTF_8));
                 } catch (IOException e) {
                     // Ignore
                 }

@@ -439,7 +439,7 @@ class DownloadThreadImpl implements DownloadThread
 
             exec = (info.getNumPieces() == 1 ?
                     Executors.newSingleThreadExecutor() :
-                    Executors.newFixedThreadPool(info.getNumPieces()));
+                    Executors.newFixedThreadPool(Math.min(info.getNumPieces(), 32)));
 
             ArrayList<PieceThread> pieceThreads = new ArrayList<>(info.getNumPieces());
             for (int i = 0; i < info.getNumPieces(); i++)
@@ -633,6 +633,10 @@ class DownloadThreadImpl implements DownloadThread
         if (refererHeader == null && urlReferer != null) {
             refererHeader = new Header(id, "Referer", urlReferer);
             repo.addHeader(refererHeader);
+        }
+
+        if (info.getNumPieces() == DownloadInfo.MIN_PIECES && info.partialSupport && info.totalBytes > 0) {
+            info.setNumPieces(DownloadInfo.calculateOptimalPieces(info.totalBytes, DownloadInfo.DEFAULT_PIECES));
         }
 
         info.hasMetadata = true;

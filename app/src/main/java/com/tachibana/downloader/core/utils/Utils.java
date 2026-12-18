@@ -64,6 +64,7 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 
+import com.google.android.material.color.MaterialColors;
 import com.tachibana.downloader.R;
 import com.tachibana.downloader.core.RepositoryHelper;
 import com.tachibana.downloader.core.filter.DownloadFilter;
@@ -133,7 +134,7 @@ public class Utils {
         else if (theme == Integer.parseInt(appContext.getString(R.string.pref_theme_black_value)))
             return R.style.AppTheme_Black;
 
-        return R.style.AppTheme;
+        return R.style.AppTheme_Dark;
     }
 
     public static int getTranslucentAppTheme(@NonNull Context appContext) {
@@ -146,7 +147,7 @@ public class Utils {
         else if (theme == Integer.parseInt(appContext.getString(R.string.pref_theme_black_value)))
             return R.style.AppTheme_Translucent_Black;
 
-        return R.style.AppTheme_Translucent;
+        return R.style.AppTheme_Translucent_Dark;
     }
 
     public static int getSettingsTheme(@NonNull Context appContext) {
@@ -159,7 +160,7 @@ public class Utils {
         else if (theme == Integer.parseInt(appContext.getString(R.string.pref_theme_black_value)))
             return R.style.AppTheme_Settings_Black;
 
-        return R.style.AppTheme_Settings;
+        return R.style.AppTheme_Settings_Dark;
     }
 
     /*
@@ -322,18 +323,7 @@ public class Utils {
     }
 
     public static int getAttributeColor(@NonNull Context context, int attributeId) {
-        TypedValue typedValue = new TypedValue();
-        context.getTheme().resolveAttribute(attributeId, typedValue, true);
-        int colorRes = typedValue.resourceId;
-        int color = -1;
-        try {
-            color = context.getResources().getColor(colorRes);
-
-        } catch (Resources.NotFoundException e) {
-            return color;
-        }
-
-        return color;
+        return MaterialColors.getColor(context, attributeId, -1);
     }
 
     public static boolean isSafPath(@NonNull Context appContext, @NonNull Uri path) {

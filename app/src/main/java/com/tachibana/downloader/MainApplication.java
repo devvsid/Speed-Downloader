@@ -24,7 +24,11 @@ import android.util.Log;
 
 import androidx.multidex.MultiDexApplication;
 
+import com.google.android.material.color.DynamicColors;
+import com.google.android.material.color.DynamicColorsOptions;
 import com.tachibana.downloader.core.DownloadNotifier;
+import com.tachibana.downloader.core.RepositoryHelper;
+import com.tachibana.downloader.core.settings.SettingsRepository;
 import com.tachibana.downloader.ui.errorreport.ErrorReportActivity;
 
 import org.acra.ACRA;
@@ -41,6 +45,19 @@ public class MainApplication extends MultiDexApplication
     public void onCreate()
     {
         super.onCreate();
+
+        if (DynamicColors.isDynamicColorAvailable()) {
+            DynamicColors.applyToActivitiesIfAvailable(this,
+                    new DynamicColorsOptions.Builder()
+                            .setPrecondition((activity, theme) -> {
+                                SettingsRepository pref = RepositoryHelper
+                                        .getSettingsRepository(activity.getApplicationContext());
+                                int blackTheme = Integer.parseInt(
+                                        activity.getString(R.string.pref_theme_black_value));
+                                return pref.dynamicColors() && pref.theme() != blackTheme;
+                            })
+                            .build());
+        }
 
         CoreConfigurationBuilder builder = new CoreConfigurationBuilder();
         builder

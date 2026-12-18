@@ -20,6 +20,8 @@
 
 package com.tachibana.downloader.core;
 
+import android.os.Build;
+
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.Socket;
@@ -37,18 +39,29 @@ import javax.net.ssl.SSLSocketFactory;
 
 public class TLSSocketFactory extends SSLSocketFactory
 {
+    private static volatile SSLSocketFactory sharedDelegate;
     private final SSLSocketFactory delegate;
 
     public TLSSocketFactory() throws KeyManagementException, NoSuchAlgorithmException
     {
-        SSLContext context = SSLContext.getInstance("TLS");
-        context.init(null, null, null);
-        SSLSessionContext sslSessionContext = context.getServerSessionContext();
-        int sessionCacheSize = sslSessionContext.getSessionCacheSize();
-        if (sessionCacheSize > 0) {
-            sslSessionContext.setSessionCacheSize(0);
+        delegate = getSharedDelegate();
+    }
+
+    private static SSLSocketFactory getSharedDelegate() throws KeyManagementException, NoSuchAlgorithmException
+    {
+        SSLSocketFactory local = sharedDelegate;
+        if (local == null) {
+            synchronized (TLSSocketFactory.class) {
+                local = sharedDelegate;
+                if (local == null) {
+                    SSLContext context = SSLContext.getInstance("TLS");
+                    context.init(null, null, null);
+                    local = context.getSocketFactory();
+                    sharedDelegate = local;
+                }
+            }
         }
-        delegate = context.getSocketFactory();
+        return local;
     }
 
     @Override
@@ -101,8 +114,9 @@ public class TLSSocketFactory extends SSLSocketFactory
 
     private Socket enableTLSOnSocket(Socket socket)
     {
-        if (socket instanceof SSLSocket)
+        if (socket instanceof SSLSocket && Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) {
             ((SSLSocket)socket).setEnabledProtocols(new String[] {"TLSv1.1", "TLSv1.2"});
+        }
 
         return socket;
     }

@@ -29,7 +29,7 @@
                 app:layout_scrollFlags="scroll|enterAlways"
                 android:transitionName="actionBar"
                 app:popupTheme="?attr/popupTheme"
-                android:theme="@style/ThemeOverlay.MaterialComponents.ActionBar"
+                android:theme="?attr/actionBarTheme"
                 android:focusable="true">
 
                 <include

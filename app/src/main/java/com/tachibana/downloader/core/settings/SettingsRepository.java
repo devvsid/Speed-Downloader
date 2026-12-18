@@ -38,6 +38,10 @@ public interface SettingsRepository
 
     void theme(int val);
 
+    boolean dynamicColors();
+
+    void dynamicColors(boolean val);
+
     boolean progressNotify();
 
     void progressNotify(boolean val);

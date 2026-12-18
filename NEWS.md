@@ -1,3 +1,15 @@
+Version 1.7.0 - Download Navi + (2026-12-18)
+============================================
+
+ * Renamed app to Download Navi +
+ * Material Design 3 (MD3) UI upgrade with Dark Theme as default and Material You dynamic colors (Android 12+)
+ * Download speed improvements:
+      - Multi-part downloading enabled by default (8 connections) with automatic size-based piece scaling
+      - Upgraded I/O pipeline (128 KiB read buffer, 256 KiB buffered disk writes, eliminated periodic fsync stalls)
+      - Cached TLS socket factory with TLS 1.3 and session resumption support
+ * Modern & future Android compatibility (Android 14+ foreground service type, BroadcastReceiver export flags, runtime storage/notification permission fixes, no upper SDK limit)
+ * Automated APK releases via GitHub Actions
+
 Version 1.6.2 (2022-03-15)
 ==========================
 

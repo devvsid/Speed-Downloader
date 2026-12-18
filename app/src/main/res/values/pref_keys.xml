@@ -23,6 +23,7 @@
 
     <!-- Appearance settings -->
     <string name="pref_key_theme" translatable="false">pref_key_theme</string>
+    <string name="pref_key_dynamic_colors" translatable="false">pref_key_dynamic_colors</string>
     <string name="pref_key_progress_notify" translatable="false">pref_key_progress_notify</string>
     <string name="pref_key_finish_notify" translatable="false">pref_key_finish_notify</string>
     <string name="pref_key_pending_notify" translatable="false">pref_key_pending_notify</string>

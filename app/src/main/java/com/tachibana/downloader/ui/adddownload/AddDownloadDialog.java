@@ -60,6 +60,7 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.tachibana.downloader.R;
 import com.tachibana.downloader.core.exception.FreeSpaceException;
@@ -559,7 +560,7 @@ public class AddDownloadDialog extends DialogFragment {
 
     private void initAlertDialog(View view)
     {
-        alert = new AlertDialog.Builder(activity)
+        alert = new MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.add_download)
                 .setPositiveButton(R.string.connect, null)
                 .setNegativeButton(R.string.add, null)

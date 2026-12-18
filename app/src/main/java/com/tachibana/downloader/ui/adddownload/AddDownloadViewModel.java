@@ -171,7 +171,7 @@ public class AddDownloadViewModel extends AndroidViewModel
         );
         params.setNumPieces(
                 initParams.numPieces == null ?
-                        DownloadInfo.MIN_PIECES :
+                        DownloadInfo.DEFAULT_PIECES :
                         initParams.numPieces
         );
         params.setUncompressArchive(
@@ -506,7 +506,7 @@ public class AddDownloadViewModel extends AndroidViewModel
         info.unmeteredConnectionsOnly = params.isUnmeteredConnectionsOnly();
         info.partialSupport = params.isPartialSupport();
         info.setNumPieces((params.isPartialSupport() && params.getTotalBytes() > 0 ?
-                params.getNumPieces() :
+                DownloadInfo.calculateOptimalPieces(params.getTotalBytes(), params.getNumPieces()) :
                 DownloadInfo.MIN_PIECES));
         info.retry = params.isRetry();
         info.userAgent = params.getUserAgent();

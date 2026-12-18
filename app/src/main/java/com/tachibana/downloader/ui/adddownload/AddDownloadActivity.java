@@ -153,7 +153,7 @@ public class AddDownloadActivity extends AppCompatActivity
         if (params.numPieces == null) {
             params.numPieces = localPref.getInt(
                     getString(R.string.add_download_num_pieces),
-                    DownloadInfo.MIN_PIECES
+                    DownloadInfo.DEFAULT_PIECES
             );
         }
         if (params.uncompressArchive == null) {

@@ -40,6 +40,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.SwitchPreferenceCompat;
 
+import com.google.android.material.color.DynamicColors;
 import com.google.android.material.snackbar.Snackbar;
 import com.jaredrummler.android.colorpicker.ColorPreferenceCompat;
 import com.tachibana.downloader.R;
@@ -85,6 +86,17 @@ public class AppearanceSettingsFragment extends PreferenceFragmentCompat
             int type = pref.theme();
             theme.setValueIndex(type);
             bindOnPreferenceChangeListener(theme);
+        }
+
+        String keyDynamicColors = getString(R.string.pref_key_dynamic_colors);
+        SwitchPreferenceCompat dynamicColors = findPreference(keyDynamicColors);
+        if (dynamicColors != null) {
+            if (DynamicColors.isDynamicColorAvailable()) {
+                dynamicColors.setChecked(pref.dynamicColors());
+                bindOnPreferenceChangeListener(dynamicColors);
+            } else {
+                dynamicColors.setVisible(false);
+            }
         }
 
         String keyProgressNotify = getString(R.string.pref_key_progress_notify);
@@ -220,6 +232,15 @@ public class AppearanceSettingsFragment extends PreferenceFragmentCompat
         if (preference.getKey().equals(getString(R.string.pref_key_theme))) {
             int type = Integer.parseInt((String)newValue);
             pref.theme(type);
+
+            Snackbar.make(coordinatorLayout,
+                    R.string.theme_settings_apply_after_reboot,
+                    Snackbar.LENGTH_LONG)
+                    .setAction(R.string.apply, (v) -> restartMainActivity())
+                    .show();
+
+        } else if (preference.getKey().equals(getString(R.string.pref_key_dynamic_colors))) {
+            pref.dynamicColors((boolean)newValue);
 
             Snackbar.make(coordinatorLayout,
                     R.string.theme_settings_apply_after_reboot,

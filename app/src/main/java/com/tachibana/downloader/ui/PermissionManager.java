@@ -76,11 +76,15 @@ public class PermissionManager {
 
     public void requestPermissions() {
         ArrayList<String> permissionsList = new ArrayList<>();
-        permissionsList.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            permissionsList.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && pref.askNotificationPermission()) {
             permissionsList.add(Manifest.permission.POST_NOTIFICATIONS);
         }
-        permissions.launch(permissionsList.toArray(new String[0]));
+        if (!permissionsList.isEmpty()) {
+            permissions.launch(permissionsList.toArray(new String[0]));
+        }
     }
 
     public void setDoNotAskNotifications(boolean doNotAsk) {
@@ -90,6 +94,9 @@ public class PermissionManager {
     }
 
     public boolean checkStoragePermissions() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            return true;
+        }
         return ContextCompat.checkSelfPermission(appContext,
                 Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED;
     }
@@ -99,7 +106,7 @@ public class PermissionManager {
             return ContextCompat.checkSelfPermission(appContext,
                     Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
         } else {
-            return false;
+            return true;
         }
     }
 
