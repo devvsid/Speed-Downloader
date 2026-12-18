@@ -47,35 +47,36 @@ jobs:
           if [[ "${GITHUB_REF}" != refs/tags/* ]]; then
             VERSION_TAG="dev-${GITHUB_SHA::7}"
           fi
-          cp app/build/outputs/apk/release/app-release.apk "dist/Download-Navi-Plus-${VERSION_TAG}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "dist/Speed-Downloader-${VERSION_TAG}.apk"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Download-Navi-Plus-APK
+          name: Speed-Downloader-APK
           path: dist/*.apk
 
       - name: Publish GitHub Release (APK only)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: Download Navi + ${{ github.ref_name }}
+          name: Speed Downloader ${{ github.ref_name }}
           files: dist/*.apk
           generate_release_notes: false
           body: |
-            ## Download Navi + ${{ github.ref_name }}
+            ## Speed Downloader ${{ github.ref_name }}
 
             ### What's New
-            - **App Name**: Updated to **Download Navi +**
+            - **App Name**: Updated to **Speed Downloader**
             - **Material Design 3 & Dark Theme**: Full MD3 UI with Dark theme as default, AMOLED Black & Light options, rounded Material 3 cards/dialogs, and **Material You** dynamic colors (Android 12+)
-            - **Download Speed Optimizations**:
-              - Multi-part downloading enabled by default (8 parallel pieces) with automatic size-based piece scaling
-              - 128 KiB read buffer and 256 KiB buffered disk writes, eliminating mid-download `fsync` stalls
-              - Shared TLS socket factory with TLS 1.3 & session resumption support
+            - **Ultra-Fast Download Engine**:
+              - Multi-part downloading enabled by default (16 parallel pieces, up to 256) with automatic size-based piece scaling
+              - 256 KiB read buffer and 512 KiB buffered disk writes, eliminating mid-download `fsync` stalls
+              - 512 KiB TCP receive window (`SO_RCVBUF`) + `TCP_NODELAY` + cached TLS 1.3 & session resumption
+              - SQLite WAL mode for lock-free concurrent piece updates and 5 simultaneous downloads by default
             - **Future-Proof Android Compatibility**: Updated to `targetSdkVersion 34` (Android 14+) with `dataSync` foreground service declarations, `ContextCompat.registerReceiver` flags, fixed runtime storage/notification permissions on Android 13+, and no `maxSdkVersion` ceiling
 
             ### Credits & Attribution
             - **Original Project**: [Download Navi](https://github.com/TachibanaGeneralLaboratories/download-navi) by **Yaroslav Pronin** ([Tachibana General Laboratories, LLC](https://github.com/TachibanaGeneralLaboratories))
             - **Logo**: [Patryk Goworowski](https://github.com/Gowsky)
-            - **Download Navi + Fork**: [devvsid](https://github.com/devvsid/download-navi)
+            - **Speed Downloader Fork**: [devvsid](https://github.com/devvsid/download-navi)
             - **License**: GNU General Public License v3.0 (GPLv3)

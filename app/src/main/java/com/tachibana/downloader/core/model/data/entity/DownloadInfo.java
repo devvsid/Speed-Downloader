@@ -49,7 +49,7 @@ public class DownloadInfo implements Parcelable, Comparable<DownloadInfo>
     /* Piece number can't be less or equal zero */
     public static final int MIN_PIECES = 1;
     /* Default multi-part piece count for optimal speed */
-    public static final int DEFAULT_PIECES = 8;
+    public static final int DEFAULT_PIECES = 16;
     /* Recommended max number of pieces */
     public static final int MAX_PIECES = 256;
     /*
@@ -246,10 +246,12 @@ public class DownloadInfo implements Parcelable, Comparable<DownloadInfo>
             return MIN_PIECES;
 
         int clamped = Math.max(MIN_PIECES, Math.min(requestedPieces, MAX_PIECES));
-        if (totalBytes < 256 * 1024)
+        if (totalBytes < 128 * 1024)
             return MIN_PIECES;
-        if (totalBytes < 2 * 1024 * 1024)
+        if (totalBytes < 1024 * 1024)
             return Math.min(clamped, 4);
+        if (totalBytes < 10 * 1024 * 1024)
+            return Math.min(clamped, 8);
 
         return (int) Math.min(clamped, totalBytes);
     }

@@ -114,11 +114,12 @@ public class DownloadInfoTest
     @Test
     public void calculateOptimalPiecesTest()
     {
-        assertEquals(DownloadInfo.MIN_PIECES, DownloadInfo.calculateOptimalPieces(-1, 8));
-        assertEquals(DownloadInfo.MIN_PIECES, DownloadInfo.calculateOptimalPieces(128 * 1024, 8));
-        assertEquals(4, DownloadInfo.calculateOptimalPieces(1024 * 1024, 8));
-        assertEquals(8, DownloadInfo.calculateOptimalPieces(10 * 1024 * 1024, 8));
-        assertEquals(16, DownloadInfo.calculateOptimalPieces(50 * 1024 * 1024, 16));
+        assertEquals(DownloadInfo.MIN_PIECES, DownloadInfo.calculateOptimalPieces(-1, 16));
+        assertEquals(DownloadInfo.MIN_PIECES, DownloadInfo.calculateOptimalPieces(64 * 1024, 16));
+        assertEquals(4, DownloadInfo.calculateOptimalPieces(512 * 1024, 16));
+        assertEquals(8, DownloadInfo.calculateOptimalPieces(4 * 1024 * 1024, 16));
+        assertEquals(16, DownloadInfo.calculateOptimalPieces(20 * 1024 * 1024, 16));
+        assertEquals(32, DownloadInfo.calculateOptimalPieces(100 * 1024 * 1024, 32));
     }
 
     private void checkPiecesAlignment(DownloadInfo info, long[][] testAlignment) throws IllegalArgumentException

@@ -439,7 +439,7 @@ class DownloadThreadImpl implements DownloadThread
 
             exec = (info.getNumPieces() == 1 ?
                     Executors.newSingleThreadExecutor() :
-                    Executors.newFixedThreadPool(Math.min(info.getNumPieces(), 32)));
+                    Executors.newFixedThreadPool(Math.min(info.getNumPieces(), 64)));
 
             ArrayList<PieceThread> pieceThreads = new ArrayList<>(info.getNumPieces());
             for (int i = 0; i < info.getNumPieces(); i++)

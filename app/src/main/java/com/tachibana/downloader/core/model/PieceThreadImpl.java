@@ -79,12 +79,12 @@ class PieceThreadImpl extends Thread implements PieceThread
     @SuppressWarnings("unused")
     private static final String TAG = PieceThreadImpl.class.getSimpleName();
 
-    private static final int DEFAULT_BUFFER_SIZE = 131072; /* 128 KiB */
-    private static final int WRITE_BUFFER_SIZE = 262144; /* 256 KiB */
+    private static final int DEFAULT_BUFFER_SIZE = 262144; /* 256 KiB */
+    private static final int WRITE_BUFFER_SIZE = 524288; /* 512 KiB */
     /* The minimum amount of progress that has to be done before the progress bar gets updated */
-    private static final int DEFAULT_MIN_PROGRESS_STEP = 65536;
+    private static final int DEFAULT_MIN_PROGRESS_STEP = 262144;
     /* The minimum amount of time that has to elapse before the progress bar gets updated, ms */
-    private static final long MIN_PROGRESS_TIME = 1000;
+    private static final long MIN_PROGRESS_TIME = 1200;
     private static final long MILLIS_IN_SEC = 1000;
 
     private DownloadPiece piece;
@@ -133,7 +133,10 @@ class PieceThreadImpl extends Thread implements PieceThread
     public PieceResult call()
     {
         StopRequest ret;
+        Thread currentThread = Thread.currentThread();
+        int prevPriority = currentThread.getPriority();
         try {
+            currentThread.setPriority(Math.min(Thread.MAX_PRIORITY, Thread.NORM_PRIORITY + 1));
             piece = repo.getPiece(pieceIndex, infoId);
             if (piece == null) {
                 Log.w(TAG, "Piece " + pieceIndex + " is null, skipping");
@@ -163,6 +166,7 @@ class PieceThreadImpl extends Thread implements PieceThread
             piece.statusMsg = t.getMessage();
 
         } finally {
+            currentThread.setPriority(prevPriority);
             finalizeThread();
         }
 

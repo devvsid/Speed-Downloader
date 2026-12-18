@@ -79,41 +79,47 @@ public class TLSSocketFactory extends SSLSocketFactory
     @Override
     public Socket createSocket() throws IOException
     {
-        return enableTLSOnSocket(delegate.createSocket());
+        return configureSocket(delegate.createSocket());
     }
 
     @Override
     public Socket createSocket(Socket s, String host, int port, boolean autoClose) throws IOException
     {
-        return enableTLSOnSocket(delegate.createSocket(s, host, port, autoClose));
+        return configureSocket(delegate.createSocket(s, host, port, autoClose));
     }
 
     @Override
     public Socket createSocket(String host, int port) throws IOException
     {
-        return enableTLSOnSocket(delegate.createSocket(host, port));
+        return configureSocket(delegate.createSocket(host, port));
     }
 
     @Override
     public Socket createSocket(String host, int port, InetAddress localHost, int localPort) throws IOException
     {
-        return enableTLSOnSocket(delegate.createSocket(host, port, localHost, localPort));
+        return configureSocket(delegate.createSocket(host, port, localHost, localPort));
     }
 
     @Override
     public Socket createSocket(InetAddress host, int port) throws IOException
     {
-        return enableTLSOnSocket(delegate.createSocket(host, port));
+        return configureSocket(delegate.createSocket(host, port));
     }
 
     @Override
     public Socket createSocket(InetAddress address, int port, InetAddress localAddress, int localPort) throws IOException
     {
-        return enableTLSOnSocket(delegate.createSocket(address, port, localAddress, localPort));
+        return configureSocket(delegate.createSocket(address, port, localAddress, localPort));
     }
 
-    private Socket enableTLSOnSocket(Socket socket)
+    private Socket configureSocket(Socket socket)
     {
+        try {
+            socket.setReceiveBufferSize(512 * 1024);
+            socket.setTcpNoDelay(true);
+        } catch (Exception ignored) {
+            /* Best-effort socket tuning */
+        }
         if (socket instanceof SSLSocket && Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) {
             ((SSLSocket)socket).setEnabledProtocols(new String[] {"TLSv1.1", "TLSv1.2"});
         }

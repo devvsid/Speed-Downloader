@@ -81,7 +81,7 @@ public class SettingsRepositoryImpl implements SettingsRepository
             return (userAgent == null ? UserAgentUtils.defaultUserAgents[0].userAgent : userAgent);
         }
         /* Limitation settings */
-        static final int maxActiveDownloads = 3;
+        static final int maxActiveDownloads = 5;
         static final int maxDownloadRetries = 5;
         // In Kib
         static final int speedLimit = 0;

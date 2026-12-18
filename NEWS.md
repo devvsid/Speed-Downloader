@@ -1,12 +1,13 @@
-Version 1.7.0 - Download Navi + (2026-12-18)
-============================================
+Version 1.7.0 - Speed Downloader (2026-12-18)
+=============================================
 
- * Renamed app to Download Navi +
+ * Renamed app to Speed Downloader
  * Material Design 3 (MD3) UI upgrade with Dark Theme as default and Material You dynamic colors (Android 12+)
- * Download speed improvements:
-      - Multi-part downloading enabled by default (8 connections) with automatic size-based piece scaling
-      - Upgraded I/O pipeline (128 KiB read buffer, 256 KiB buffered disk writes, eliminated periodic fsync stalls)
-      - Cached TLS socket factory with TLS 1.3 and session resumption support
+ * Ultra-fast download speed optimizations:
+      - Multi-part downloading enabled by default (16 connections) with automatic size-based piece scaling (up to 256)
+      - Upgraded I/O pipeline (256 KiB read buffer, 512 KiB buffered disk writes, eliminated periodic fsync stalls)
+      - 512 KiB TCP receive buffer + TCP_NODELAY + cached TLS 1.3 session resumption
+      - SQLite WAL mode for lock-free concurrent piece tracking and 5 simultaneous downloads default
  * Modern & future Android compatibility (Android 14+ foreground service type, BroadcastReceiver export flags, runtime storage/notification permission fixes, no upper SDK limit)
  * Automated APK releases via GitHub Actions
 

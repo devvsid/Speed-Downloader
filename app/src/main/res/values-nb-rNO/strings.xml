@@ -161,5 +161,5 @@
     <string name="finished">Fullført</string>
     <string name="download_running">Underveis</string>
     <string name="foreground_notification">Forgrunnsmerknad</string>
-    <string name="app_name">Nedlastingsnavi +</string>
+    <string name="app_name">Speed Downloader</string>
 </resources>

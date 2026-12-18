@@ -85,6 +85,7 @@ public abstract class AppDatabase extends RoomDatabase
     private static AppDatabase buildDatabase(Context appContext)
     {
         return Room.databaseBuilder(appContext, AppDatabase.class, DATABASE_NAME)
+                .setJournalMode(JournalMode.WRITE_AHEAD_LOGGING)
                 .addCallback(new Callback() {
                     @Override
                     public void onCreate(@NonNull SupportSQLiteDatabase db)
