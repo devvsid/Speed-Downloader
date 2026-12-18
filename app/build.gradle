@@ -7,12 +7,12 @@ android {
         applicationId 'com.tachibana.downloader'
         minSdkVersion 19
         targetSdkVersion 34
-        versionCode 16
+        versionCode 20
         /*
          * Convection:
          *  major.minor.[revision][-some_info]
          */
-        versionName '1.7.0'
+        versionName '2.0'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         vectorDrawables.useSupportLibrary = true
         multiDexEnabled true

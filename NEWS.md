@@ -1,5 +1,5 @@
-Version 1.7.0 - Speed Downloader (2026-12-18)
-=============================================
+Version 2.0 - Speed Downloader (2026-12-18)
+===========================================
 
  * Renamed app to Speed Downloader
  * Material Design 3 (MD3) UI upgrade with Dark Theme as default and Material You dynamic colors (Android 12+)
