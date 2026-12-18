@@ -1,4 +1,4 @@
-Version 2.0 - Speed Downloader (2026-12-18)
+Version 2.1 - Speed Downloader (2026-12-18)
 ===========================================
 
  * Renamed app to Speed Downloader with redesigned launcher & monochrome themed icons
