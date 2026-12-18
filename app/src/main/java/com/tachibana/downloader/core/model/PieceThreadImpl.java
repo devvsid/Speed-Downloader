@@ -197,8 +197,10 @@ class PieceThreadImpl extends Thread implements PieceThread
 
     private void finalizeThread()
     {
-        if (piece != null)
+        if (piece != null) {
+            piece.speed = 0;
             writeToDatabase();
+        }
     }
 
     private StopRequest execDownload()
@@ -451,6 +453,10 @@ class PieceThreadImpl extends Thread implements PieceThread
     {
         byte[] buffer = new byte[DEFAULT_BUFFER_SIZE];
         cachedSpeedLimitBytes = pref.speedLimit() * 1024;
+        speedSampleStart = DateUtils.elapsedRealtime();
+        speedSampleBytes = piece.curBytes;
+        lastUpdateTime = speedSampleStart;
+        lastUpdateBytes = piece.curBytes;
         while (true) {
             StopRequest ret;
             if ((ret = checkCancel()) != null)

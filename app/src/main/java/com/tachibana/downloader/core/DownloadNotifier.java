@@ -489,7 +489,9 @@ public class DownloadNotifier
         if (size > 0) {
             for (DownloadPiece piece : infoAndPieces.pieces) {
                 downloadBytes += info.getDownloadedBytes(piece);
-                speed += piece.speed;
+                if (piece.statusCode == StatusCode.STATUS_RUNNING) {
+                    speed += piece.speed;
+                }
             }
         }
 

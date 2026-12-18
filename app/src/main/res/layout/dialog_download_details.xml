@@ -197,9 +197,15 @@
                     android:id="@+id/num_pieces"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginBottom="8dp"
                     android:text="@{String.valueOf(viewModel.info.downloadInfo.numPieces)}"
                     style="@style/TextAppearance.MaterialComponents.Body1" />
+
+                <com.tachibana.downloader.ui.customview.PieceProgressView
+                    android:id="@+id/piece_progress_grid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp" />
 
                 <TextView
                     android:layout_width="match_parent"

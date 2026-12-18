@@ -1,59 +1,80 @@
-# Speed Downloader
+<h1 align="center">Speed Downloader</h1>
 
-[![Releases](https://img.shields.io/github/downloads/devvsid/download-navi/total.svg)](https://github.com/devvsid/download-navi/releases)
+<p align="center">
+  <b>Fast, multi-part download manager for Android with Material Design 3, dark mode by default, and live segment progress tracking.</b><br />
+  by <b>sid_imp</b> (<a href="https://github.com/devvsid">@devvsid</a>)
+</p>
 
-**Speed Downloader** is a high-speed, open-source download manager for Android — built on [Download Navi](https://github.com/TachibanaGeneralLaboratories/download-navi) with a modern **Material Design 3** interface, **Dark Theme** by default, **Material You** dynamic colors, aggressive **multi-part download acceleration**, and **future-proof Android compatibility**.
+<p align="center">
+  <a href="https://github.com/devvsid/Speed-Downloader/releases/latest">
+    <img src="https://img.shields.io/github/v/release/devvsid/Speed-Downloader?style=for-the-badge&label=Release&logo=github&logoColor=white&color=10B981" alt="Latest Release" />
+  </a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.tachibana.downloader%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fdevvsid%2FSpeed-Downloader%22%2C%22author%22%3A%22sid_imp%22%2C%22name%22%3A%22Speed%20Downloader%22%7D">
+    <img src="https://img.shields.io/badge/Obtainium-Auto%20Update-8B5CF6?style=for-the-badge&logo=android&logoColor=white" alt="Add to Obtainium" />
+  </a>
+  <a href="https://github.com/devvsid/Speed-Downloader/actions/workflows/android.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/devvsid/Speed-Downloader/android.yml?style=for-the-badge&label=Build&logo=githubactions&logoColor=white&color=22C55E" alt="GitHub Actions Build" />
+  </a>
+  <a href="LICENSE.md">
+    <img src="https://img.shields.io/badge/License-GPLv3-0EA5E9?style=for-the-badge&logo=gnu&logoColor=white" alt="GPLv3 License" />
+  </a>
+</p>
 
-[<img alt="Get it on GitHub" height="72" src="https://tachibanagenerallaboratories.github.io/images/badges/GitHub/get-it-on-github.png">](https://github.com/devvsid/download-navi/releases/latest)
+<p align="center">
+  <a href="#download">Download</a> •
+  <a href="#features">Features</a> •
+  <a href="#credits">Credits</a> •
+  <a href="#license">License</a>
+</p>
 
-## Enhancements
+---
 
-- **Ultra-Fast Download Engine**:
-  - **16-part parallel downloading** enabled by default with automatic file-size scaling (up to 256 parts)
-  - **256 KiB read / 512 KiB buffered write I/O** pipeline with pre-allocated disk extents and zero mid-download `fsync` stalls
-  - **512 KiB TCP receive window** (`SO_RCVBUF`) + `TCP_NODELAY` + cached TLS 1.3 session resumption
-  - **SQLite WAL mode** for lock-free concurrent piece progress tracking and **5 simultaneous active downloads** by default
-- **Material Design 3 & Dark Theme**:
-  - Dark theme enabled by default across the entire app (plus AMOLED Black and Light themes)
-  - Material 3 cards, dialogs, toolbars, and **Material You** dynamic wallpaper colors (Android 12+)
-- **Future-Proof Android Compatibility**:
-  - Targets Android 14+ (API 34) with `dataSync` foreground service declarations, `ContextCompat.registerReceiver` export flags, updated Android 13+ runtime permissions, and no `maxSdkVersion` ceiling
-- **GitHub Actions Releases**:
-  - Release APKs are built, tested, and published automatically via GitHub Actions
+**Speed Downloader** is built on top of [Download Navi](https://github.com/TachibanaGeneralLaboratories/download-navi) with a complete Material 3 dark overhaul, faster out-of-the-box multi-connection downloads, torrent-style per-piece progress blocks, and updated Android compatibility.
+
+---
+
+## Download
+
+| Method | Link |
+| :--- | :--- |
+| **GitHub Releases** (Direct APK) | [**Download APK →**](https://github.com/devvsid/Speed-Downloader/releases/latest) |
+| **Obtainium** (Auto-Update on Android) | [**Add to Obtainium →**](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.tachibana.downloader%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fdevvsid%2FSpeed-Downloader%22%2C%22author%22%3A%22sid_imp%22%2C%22name%22%3A%22Speed%20Downloader%22%7D) |
+
+- **Releases:** APKs are built and published directly via [GitHub Actions](.github/workflows/android.yml).
+- **Obtainium:** Tap **Add to Obtainium** on your phone to track and install updates automatically.
+
+---
 
 ## Features
 
-- Free and Open Source software (GPLv3)
-- Material Design 3 + Material You dynamic colors
-- Dark (default), Black (AMOLED), and Light themes
-- Pause and resume downloads
-- Multi-part downloading (default 16, max 256)
-- Simultaneous downloads (default 5)
-- Background downloads & boot autostart
-- Built-in web browser with download interception
-- Unmetered connections only (Wi-Fi/Ethernet), roaming, battery, and speed limit controls
-- Checksum verification (MD5 & SHA-256)
-- Auto-uncompress archives on Android 8.0+ (`zip`, `tar`, `7z`, `gzip`, `bzip2`, `xz`, `lzma`, etc.)
-- Android TV & Chrome OS support
+- **16-Part Parallel Downloads by Default:** Splits supported files into up to 16 connections automatically (adjustable up to 256) with size-aware scaling so you get full speed right away without tweaking settings.
+- **Tuned Network & Disk Pipeline:** 256 KiB read / 512 KiB buffered write I/O, 512 KiB TCP receive window (`SO_RCVBUF`) with `TCP_NODELAY`, cached TLS 1.3 session resumption, pre-allocated disk extents, SQLite WAL mode, and 5 simultaneous downloads by default.
+- **Live Piece-Box Progress:** Displays individual segment blocks filling up in real time (torrent-style) on active downloads and inside download details.
+- **Material Design 3 & Dark Mode:** Dark theme by default, AMOLED Black, Light, and Follow System theme modes, plus Material You dynamic colors on Android 12+ and themed monochrome app icons on Android 13+.
+- **Full Android Compatibility:** Supports Android 4.4 (KitKat) all the way up to modern Android 14/15/16+ with `dataSync` foreground services, updated broadcast receiver flags, and Android 13+ storage/notification permission handling.
+- **Built-in Browser & Controls:** Integrated browser, pause/resume, Wi-Fi/unmetered-only mode, roaming & battery limits, speed cap, MD5/SHA-256 verification, and auto-extraction for `.zip`, `.tar`, `.7z`, `.gz`, `.xz`, and more.
 
-## Credits & Attribution
+---
 
-Speed Downloader is a fork of **Download Navi** and preserves full attribution to the original authors:
+## Credits
 
-- **Original Project**: [TachibanaGeneralLaboratories/download-navi](https://github.com/TachibanaGeneralLaboratories/download-navi)
-- **Original Author & Developer**: [Yaroslav Pronin](https://github.com/proninyaroslav) (Tachibana General Laboratories, LLC)
-- **Logo**: [Patryk Goworowski](https://github.com/Gowsky)
-- **Speed Downloader Fork**: [devvsid](https://github.com/devvsid)
+Speed Downloader is a fork of **Download Navi** and retains full credit to the original project and contributors:
+
+- **[Download Navi](https://github.com/TachibanaGeneralLaboratories/download-navi)** by **[Yaroslav Pronin](https://github.com/proninyaroslav)** (Tachibana General Laboratories, LLC) — Original codebase and download manager
+- **[Patryk Goworowski](https://github.com/Gowsky)** — Original Download Navi logo
+- **[sid_imp (@devvsid)](https://github.com/devvsid)** — Speed Downloader fork, Material 3 UI, speed tuning, piece-box progress, and Android updates
+
+---
 
 ## Privacy Policy
 
-Please see [PRIVACY.md](PRIVACY.md).
+See [PRIVACY.md](PRIVACY.md).
 
 ## License
 
     Copyright (C) 2018-2022 Tachibana General Laboratories, LLC
     Copyright (C) 2018-2022 Yaroslav Pronin <proninyaroslav@mail.ru>
-    Copyright (C) 2026 devvsid (Speed Downloader enhancements)
+    Copyright (C) 2026 devvsid
 
     Speed Downloader is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by

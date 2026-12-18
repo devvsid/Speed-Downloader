@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Top speed lines -->
+    <path
+        android:fillColor="#9967D4E8"
+        android:pathData="M43,27h22a2,2 0 0,1 0,4h-22a2,2 0 0,1 0,-4z" />
+    <path
+        android:fillColor="#CC67D4E8"
+        android:pathData="M39,34h30a2,2 0 0,1 0,4h-30a2,2 0 0,1 0,-4z" />
+    <!-- Main download speed arrow -->
+    <path
+        android:fillColor="#FF67D4E8"
+        android:pathData="M48,41h12v12h10l-16,18l-16,-18h10z" />
+    <!-- Inner bright core -->
+    <path
+        android:fillColor="#FFB4F5FF"
+        android:pathData="M51,43h6v12h6l-9,10.5l-9,-10.5h6z" />
+    <!-- 4 multi-part segment blocks at bottom -->
+    <path
+        android:fillColor="#FF67D4E8"
+        android:pathData="M34,76h8.5a1.5,1.5 0 0,1 1.5,1.5v3a1.5,1.5 0 0,1 -1.5,1.5h-8.5a1.5,1.5 0 0,1 -1.5,-1.5v-3a1.5,1.5 0 0,1 1.5,-1.5z" />
+    <path
+        android:fillColor="#FF67D4E8"
+        android:pathData="M46,76h8.5a1.5,1.5 0 0,1 1.5,1.5v3a1.5,1.5 0 0,1 -1.5,1.5h-8.5a1.5,1.5 0 0,1 -1.5,-1.5v-3a1.5,1.5 0 0,1 1.5,-1.5z" />
+    <path
+        android:fillColor="#FF67D4E8"
+        android:pathData="M58,76h8.5a1.5,1.5 0 0,1 1.5,1.5v3a1.5,1.5 0 0,1 -1.5,1.5h-8.5a1.5,1.5 0 0,1 -1.5,-1.5v-3a1.5,1.5 0 0,1 1.5,-1.5z" />
+    <path
+        android:fillColor="#9967D4E8"
+        android:pathData="M70,76h4a1.5,1.5 0 0,1 1.5,1.5v3a1.5,1.5 0 0,1 -1.5,1.5h-4a1.5,1.5 0 0,1 -1.5,-1.5v-3a1.5,1.5 0 0,1 1.5,-1.5z" />
+</vector>

@@ -52,6 +52,7 @@ import com.tachibana.downloader.core.utils.DateUtils;
 import com.tachibana.downloader.core.utils.MimeTypeUtils;
 import com.tachibana.downloader.core.utils.Utils;
 import com.tachibana.downloader.ui.Selectable;
+import com.tachibana.downloader.ui.customview.PieceProgressView;
 
 public class DownloadListAdapter extends ListAdapter<DownloadItem, DownloadListAdapter.ViewHolder>
     implements Selectable<DownloadItem>
@@ -206,6 +207,7 @@ public class DownloadListAdapter extends ListAdapter<DownloadItem, DownloadListA
         private final AnimatedVectorDrawableCompat pauseToPlayAnim;
         private AnimatedVectorDrawableCompat currAnim;
         private final ProgressBar progressBar;
+        private final PieceProgressView pieceProgress;
         private final ImageButton cancelButton;
 
         QueueViewHolder(View itemView)
@@ -216,6 +218,7 @@ public class DownloadListAdapter extends ListAdapter<DownloadItem, DownloadListA
             pauseToPlayAnim = AnimatedVectorDrawableCompat.create(itemView.getContext(), R.drawable.pause_to_play);
             pauseButton = itemView.findViewById(R.id.pause);
             progressBar = itemView.findViewById(R.id.progress);
+            pieceProgress = itemView.findViewById(R.id.piece_progress);
             Utils.colorizeProgressBar(itemView.getContext(), progressBar);
             cancelButton = itemView.findViewById(R.id.cancel);
         }
@@ -241,18 +244,30 @@ public class DownloadListAdapter extends ListAdapter<DownloadItem, DownloadListA
             if (size > 0) {
                 for (DownloadPiece piece : item.pieces) {
                     downloadedBytes += item.info.getDownloadedBytes(piece);
-                    speed += piece.speed;
+                    if (piece.statusCode == StatusCode.STATUS_RUNNING) {
+                        speed += piece.speed;
+                    }
                 }
             }
             long ETA = Utils.calcETA(item.info.totalBytes, downloadedBytes, speed);
 
+            boolean showPieceBoxes = item.info.totalBytes > 0 && size > 0
+                    && item.info.statusCode != StatusCode.STATUS_FETCH_METADATA;
+            if (showPieceBoxes) {
+                pieceProgress.setVisibility(View.VISIBLE);
+                pieceProgress.setPieces(item.info, item.pieces);
+            } else {
+                pieceProgress.setVisibility(View.GONE);
+            }
+
             if (item.info.statusCode == StatusCode.STATUS_RUNNING) {
-                progressBar.setVisibility(View.VISIBLE);
                 if (item.info.totalBytes > 0) {
+                    progressBar.setVisibility(showPieceBoxes ? View.GONE : View.VISIBLE);
                     int progress = (int)((downloadedBytes * 100) / item.info.totalBytes);
                     progressBar.setIndeterminate(false);
                     progressBar.setProgress(progress);
                 } else {
+                    progressBar.setVisibility(View.VISIBLE);
                     progressBar.setIndeterminate(true);
                 }
                 status.setText(context.getString(R.string.download_queued_progress_template,

@@ -74,6 +74,13 @@ public class AppearanceSettingsFragment extends PreferenceFragmentCompat
     }
 
     @Override
+    public void onDestroyView()
+    {
+        coordinatorLayout = null;
+        super.onDestroyView();
+    }
+
+    @Override
     public void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);

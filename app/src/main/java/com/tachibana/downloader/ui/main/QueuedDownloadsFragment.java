@@ -24,6 +24,8 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.tachibana.downloader.R;
 import com.tachibana.downloader.core.model.data.StatusCode;
 
 public class QueuedDownloadsFragment extends DownloadsFragment
@@ -69,6 +71,16 @@ public class QueuedDownloadsFragment extends DownloadsFragment
     @Override
     public void onItemCancelClicked(@NonNull DownloadItem item)
     {
-        viewModel.deleteDownload(item.info, true);
+        if (activity == null) {
+            viewModel.deleteDownload(item.info, true);
+            return;
+        }
+        new MaterialAlertDialogBuilder(activity)
+                .setTitle(R.string.cancel)
+                .setMessage(getString(R.string.confirm_cancel_download_msg, item.info.fileName))
+                .setPositiveButton(R.string.yes, (dialog, which) ->
+                        viewModel.deleteDownload(item.info, true))
+                .setNegativeButton(R.string.no, null)
+                .show();
     }
 }

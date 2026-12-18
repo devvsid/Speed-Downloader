@@ -62,6 +62,14 @@
                 android:indeterminate="false"
                 android:max="100" />
 
+            <com.tachibana.downloader.ui.customview.PieceProgressView
+                android:id="@+id/piece_progress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="4dp"
+                android:visibility="gone" />
+
             <TextView
                 android:id="@+id/status"
                 android:layout_width="wrap_content"

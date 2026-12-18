@@ -116,6 +116,13 @@ public class BrowserContextMenuDialog extends BottomSheetDialogFragment
         binding.copyLink.setOnClickListener(onItemClickListener);
     }
 
+    @Override
+    public void onDestroyView()
+    {
+        binding = null;
+        super.onDestroyView();
+    }
+
     private final View.OnClickListener onItemClickListener = (v) -> {
         Intent i = new Intent();
         i.putExtra(TAG_URL, getArguments().getString(TAG_URL));

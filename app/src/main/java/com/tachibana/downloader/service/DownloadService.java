@@ -176,6 +176,10 @@ public class DownloadService extends Service
     {
         super.onStartCommand(intent, flags, startId);
 
+        if (engine == null) {
+            engine = DownloadEngine.getInstance(getApplicationContext());
+        }
+
         /* The first start */
         if (!isAlreadyRunning) {
             isAlreadyRunning = true;
@@ -203,7 +207,7 @@ public class DownloadService extends Service
                 case ACTION_CHANGE_PARAMS:
                     id = (UUID)intent.getSerializableExtra(TAG_DOWNLOAD_ID);
                     ChangeableParams params = intent.getParcelableExtra(TAG_PARAMS);
-                    if (id != null && params != null) {
+                    if (id != null && params != null && engine != null) {
                         downloadsApplyingParams = true;
                         makeApplyingParamsNotify();
                         engine.doChangeParams(id, params);

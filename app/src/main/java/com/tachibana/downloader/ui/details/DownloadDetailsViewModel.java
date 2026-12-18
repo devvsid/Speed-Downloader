@@ -98,6 +98,7 @@ public class DownloadDetailsViewModel extends AndroidViewModel
         boolean firstUpdate = info.getDownloadInfo() == null;
 
         info.setDownloadInfo(infoAndPieces.info);
+        info.setPieces(infoAndPieces.pieces);
         long downloadedBytes = 0;
         for (DownloadPiece piece : infoAndPieces.pieces)
             downloadedBytes += infoAndPieces.info.getDownloadedBytes(piece);

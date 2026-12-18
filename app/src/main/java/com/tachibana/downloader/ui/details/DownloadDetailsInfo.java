@@ -25,10 +25,14 @@ import androidx.databinding.Bindable;
 
 import com.tachibana.downloader.BR;
 import com.tachibana.downloader.core.model.data.entity.DownloadInfo;
+import com.tachibana.downloader.core.model.data.entity.DownloadPiece;
+
+import java.util.List;
 
 public class DownloadDetailsInfo extends BaseObservable
 {
     private DownloadInfo downloadInfo;
+    private List<DownloadPiece> pieces;
     private long downloadedBytes = -1;
     private String dirName;
     private String md5Hash;
@@ -54,6 +58,18 @@ public class DownloadDetailsInfo extends BaseObservable
     {
         this.downloadInfo = downloadInfo;
         notifyPropertyChanged(BR.downloadInfo);
+    }
+
+    @Bindable
+    public List<DownloadPiece> getPieces()
+    {
+        return pieces;
+    }
+
+    public void setPieces(List<DownloadPiece> pieces)
+    {
+        this.pieces = pieces;
+        notifyPropertyChanged(BR.pieces);
     }
 
     @Bindable

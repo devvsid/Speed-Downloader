@@ -3,7 +3,7 @@
     <item android:drawable="@color/md_theme_dark_background"/>
     <item>
         <bitmap
-            android:src="@mipmap/ic_launcher"
+            android:src="@drawable/ic_splash_logo"
             android:gravity="center" />
     </item>
 </layer-list>

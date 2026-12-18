@@ -167,6 +167,9 @@ public class DownloadDetailsDialog extends DialogFragment
                                 return;
                             }
                             viewModel.updateInfo(infoAndPieces);
+                            if (binding != null) {
+                                binding.pieceProgressGrid.setPieces(infoAndPieces.info, infoAndPieces.pieces);
+                            }
                         },
                         (Throwable t) -> {
                             Log.e(TAG, "Getting info " + id + " error: " +
@@ -281,6 +284,7 @@ public class DownloadDetailsDialog extends DialogFragment
 
     private void initLayoutView()
     {
+        binding.pieceProgressGrid.setGridMode(true);
         binding.link.addTextChangedListener(new TextWatcher()
         {
             @Override

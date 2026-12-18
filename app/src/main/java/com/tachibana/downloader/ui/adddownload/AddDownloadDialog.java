@@ -138,6 +138,10 @@ public class AddDownloadDialog extends DialogFragment {
     {
         super.onResume();
 
+        if (viewModel != null) {
+            viewModel.refreshStorageFreeSpace();
+        }
+
         /* Back button handle */
         getDialog().setOnKeyListener((DialogInterface dialog, int keyCode, KeyEvent event) -> {
             if (keyCode == KeyEvent.KEYCODE_BACK) {

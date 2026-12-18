@@ -125,8 +125,9 @@ public class MainActivity extends AppCompatActivity
         setTheme(Utils.getAppTheme(getApplicationContext()));
         super.onCreate(savedInstanceState);
 
-        if (getIntent().getAction() != null &&
-            getIntent().getAction().equals(NotificationReceiver.NOTIFY_ACTION_SHUTDOWN_APP)) {
+        Intent launchIntent = getIntent();
+        if (launchIntent != null &&
+                NotificationReceiver.NOTIFY_ACTION_SHUTDOWN_APP.equals(launchIntent.getAction())) {
             finish();
             return;
         }
@@ -283,6 +284,13 @@ public class MainActivity extends AppCompatActivity
         super.onStop();
 
         disposables.clear();
+    }
+
+    @Override
+    protected void onDestroy()
+    {
+        disposables.dispose();
+        super.onDestroy();
     }
 
     private void subscribeAlertDialog()

@@ -190,6 +190,13 @@ public abstract class DownloadsFragment extends Fragment
     }
 
     @Override
+    public void onDestroyView()
+    {
+        binding = null;
+        super.onDestroyView();
+    }
+
+    @Override
     public void onStart()
     {
         super.onStart();

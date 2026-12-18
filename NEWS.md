@@ -1,15 +1,12 @@
 Version 2.0 - Speed Downloader (2026-12-18)
 ===========================================
 
- * Renamed app to Speed Downloader
- * Material Design 3 (MD3) UI upgrade with Dark Theme as default and Material You dynamic colors (Android 12+)
- * Ultra-fast download speed optimizations:
-      - Multi-part downloading enabled by default (16 connections) with automatic size-based piece scaling (up to 256)
-      - Upgraded I/O pipeline (256 KiB read buffer, 512 KiB buffered disk writes, eliminated periodic fsync stalls)
-      - 512 KiB TCP receive buffer + TCP_NODELAY + cached TLS 1.3 session resumption
-      - SQLite WAL mode for lock-free concurrent piece tracking and 5 simultaneous downloads default
- * Modern & future Android compatibility (Android 14+ foreground service type, BroadcastReceiver export flags, runtime storage/notification permission fixes, no upper SDK limit)
- * Automated APK releases via GitHub Actions
+ * Renamed app to Speed Downloader with redesigned launcher & monochrome themed icons
+ * Material Design 3 UI with Dark theme as default, Follow System option, and Material You dynamic colors (Android 12+)
+ * Live torrent-style piece progress boxes in the download queue and details view
+ * Default 16-part parallel downloading with size-aware scaling, 256 KiB / 512 KiB buffered I/O, 512 KiB TCP receive window, TLS 1.3 session caching, SQLite WAL mode, and 5 active downloads
+ * Upstream fixes: MainActivity/DownloadService null guards, cancel confirmation dialog, accurate running piece speeds, live free space refresh, Intent.EXTRA_TITLE filename support, and fragment view leak fixes
+ * Android 4.4 to Android 14+ compatibility (dataSync foreground service type, receiver export flags, runtime permissions)
 
 Version 1.6.2 (2022-03-15)
 ==========================

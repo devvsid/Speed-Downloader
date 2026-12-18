@@ -440,6 +440,7 @@ public class AddDownloadViewModel extends AndroidViewModel
         if (dirPath == null)
             throw new FileNotFoundException();
 
+        refreshStorageFreeSpace();
         if (!checkFreeSpace())
             throw new FreeSpaceException();
 
@@ -522,6 +523,14 @@ public class AddDownloadViewModel extends AndroidViewModel
             info.hasMetadata = state.status == Status.FETCHED;
 
         return info;
+    }
+
+    public void refreshStorageFreeSpace()
+    {
+        Uri dirPath = params.getDirPath();
+        if (dirPath != null) {
+            params.setStorageFreeSpace(fs.getDirAvailableBytes(dirPath));
+        }
     }
 
     private boolean checkFreeSpace()

@@ -35,6 +35,7 @@ import com.tachibana.downloader.R;
 import com.tachibana.downloader.core.RepositoryHelper;
 import com.tachibana.downloader.core.model.data.entity.DownloadInfo;
 import com.tachibana.downloader.core.settings.SettingsRepository;
+import com.tachibana.downloader.core.system.SystemFacadeHelper;
 import com.tachibana.downloader.core.utils.Utils;
 import com.tachibana.downloader.ui.BaseAlertDialog;
 import com.tachibana.downloader.ui.BatteryOptimizationDialog;
@@ -129,6 +130,9 @@ public class AddDownloadActivity extends AppCompatActivity
         if (params.url == null) {
             params.url = getUrlFromIntent();
         }
+        if (params.fileName == null) {
+            params.fileName = getTitleFromIntent();
+        }
         if (params.dirPath == null) {
             params.dirPath = Uri.parse(pref.saveDownloadsIn());
         }
@@ -175,6 +179,18 @@ public class AddDownloadActivity extends AppCompatActivity
         }
 
         return null;
+    }
+
+    private String getTitleFromIntent()
+    {
+        Intent i = getIntent();
+        if (i == null)
+            return null;
+        String title = i.getStringExtra(Intent.EXTRA_TITLE);
+        if (title == null || title.trim().isEmpty())
+            return null;
+        return SystemFacadeHelper.getFileSystemFacade(getApplicationContext())
+                .buildValidFatFilename(title.trim());
     }
 
     private void showBatteryOptimizationDialog() {
