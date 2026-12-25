@@ -9,7 +9,7 @@
 
         <variable
             name="viewModel"
-            type="com.tachibana.downloader.ui.browser.BrowserViewModel" />
+            type="com.devvsid.speeddownloader.ui.browser.BrowserViewModel" />
     </data>
 
     <merge>

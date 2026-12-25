@@ -4,10 +4,10 @@
 
     <data>
         <import type="android.view.View" />
-        <import type="com.tachibana.downloader.ui.browser.BrowserViewModel.UrlFetchState" />
+        <import type="com.devvsid.speeddownloader.ui.browser.BrowserViewModel.UrlFetchState" />
         <variable
             name="viewModel"
-            type="com.tachibana.downloader.ui.browser.BrowserViewModel" />
+            type="com.devvsid.speeddownloader.ui.browser.BrowserViewModel" />
     </data>
 
     <ProgressBar

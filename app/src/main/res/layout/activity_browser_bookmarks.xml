@@ -20,11 +20,11 @@
                 android:transitionName="actionBar"
                 app:popupTheme="?attr/popupTheme"
                 android:elevation="@dimen/toolbar_elevation"
-                android:theme="@style/ThemeOverlay.MaterialComponents.ActionBar"
+                android:theme="?attr/actionBarTheme"
                 android:focusable="true" />
         </com.google.android.material.appbar.AppBarLayout>
 
-        <com.tachibana.downloader.ui.customview.EmptyRecyclerView
+        <com.devvsid.speeddownloader.ui.customview.EmptyRecyclerView
             android:id="@+id/bookmarks_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

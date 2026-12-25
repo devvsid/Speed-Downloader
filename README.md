@@ -1,92 +1,92 @@
-[![Releases](https://img.shields.io/github/downloads/TachibanaGeneralLaboratories/download-navi/total.svg)](https://github.com/TachibanaGeneralLaboratories/download-navi/releases)
-[![Crowdin](https://d322cqt584bo4o.cloudfront.net/download-navi/localized.svg)](https://crowdin.com/project/download-navi)
-[![Matrix Room](https://img.shields.io/matrix/download-navi:matrix.org?label=Matrix%20Room)](https://matrix.to/#download-navi:matrix.org)
-[![Chat - Telegram](https://img.shields.io/badge/chat-Telegram-blue.svg)](https://t.me/DownloadNavi)
-[<img alt="Coverity Scan Build Status" src="https://scan.coverity.com/projects/20752/badge.svg">](https://scan.coverity.com/projects/download-navi)
+<h1 align="center">Speed Downloader</h1>
 
-Download Navi
-=====================
+<p align="center">
+  <b>Fast, multi-part download manager for Android with Material Design 3, dark mode by default, and live segment progress tracking.</b><br />
+  by <b>sid_imp</b> (<a href="https://github.com/devvsid">@devvsid</a>)
+</p>
 
-![Download Navi](fastlane/metadata/android/en-US/images/featureGraphic.png)
+<p align="center">
+  <a href="https://github.com/devvsid/Speed-Downloader/releases/latest">
+    <img src="https://img.shields.io/github/v/release/devvsid/Speed-Downloader?style=for-the-badge&label=Release&logo=github&logoColor=white&color=10B981" alt="Latest Release" />
+  </a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.devvsid.speeddownloader%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fdevvsid%2FSpeed-Downloader%22%2C%22author%22%3A%22sid_imp%22%2C%22name%22%3A%22Speed%20Downloader%22%7D">
+    <img src="https://img.shields.io/badge/Obtainium-Auto%20Update-8B5CF6?style=for-the-badge&logo=android&logoColor=white" alt="Add to Obtainium" />
+  </a>
+  <a href="https://github.com/devvsid/Speed-Downloader/actions/workflows/android.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/devvsid/Speed-Downloader/android.yml?style=for-the-badge&label=Build&logo=githubactions&logoColor=white&color=22C55E" alt="GitHub Actions Build" />
+  </a>
+  <a href="LICENSE.md">
+    <img src="https://img.shields.io/badge/License-GPLv3-0EA5E9?style=for-the-badge&logo=gnu&logoColor=white" alt="GPLv3 License" />
+  </a>
+</p>
 
-[<img alt="Get it on F-Droid" height="80" src="https://tachibanagenerallaboratories.github.io/images/badges/F-Droid/get-it-on.png">](https://f-droid.org/en/packages/com.tachibana.downloader/)
-[<img alt="Get it on OpenAPK" height="80" src="https://www.openapk.net/images/openapk-badge.png">](https://www.openapk.net/download-navi/com.tachibana.downloader/)
-[<img alt="Get it on GitHub" height="80" src="https://tachibanagenerallaboratories.github.io/images/badges/GitHub/get-it-on-github.png">](https://github.com/TachibanaGeneralLaboratories/download-navi/releases)
-[<img alt="Direct APK Download" height="80" src="https://tachibanagenerallaboratories.github.io/images/badges/Direct%20Download/direct-apk-download.png">](https://proninyaroslav.ru/ftp/download_navi/)
+<p align="center">
+  <a href="#download">Download</a> •
+  <a href="#features">Features</a> •
+  <a href="#credits">Credits</a> •
+  <a href="#license">License</a>
+</p>
 
-Download Navi is a free and Open Source download manager for Android 4.4+.
+---
 
-## 📋 Features
+**Speed Downloader** is built on top of [Download Navi](https://github.com/TachibanaGeneralLaboratories/download-navi) with a complete Material 3 dark overhaul, faster out-of-the-box multi-connection downloads, torrent-style per-piece progress blocks, and updated Android compatibility.
 
- - Free and Open Source software (FOSS)
- - Material Design
- - Multiple themes (Light, Dark, Black)
- - Android TV support
- - Chrome OS support
- - Pause and resume downloads
- - Browsers support
- - Built-in browser
- - Simultaneous downloads (default 3)
- - Multi part downloading (max 16)
- - Download files in background
- - Unmetered connections only support (ex. Wi-Fi)
- - Roaming controls
- - User agent controls
- - Calculate hash value (MD5 & SHA-256)
- - Power Management and battery control
- - Various automatic actions after finishing download
- - Speed limit
- - [Android 8.0+] Auto-uncompress archive. Archiver formats: zip, tar, 7z, ar, cpio, dump. Compressor formats: gzip, bzip2, xz, lzma, Pack200, DEFLATE, DEFLATE64, Z
+---
 
-## Donation
+## Download
 
-If you like Download Navi you can support developer with these methods. If you have problems with payment or you want to donate in another way, contact me: `proninyaroslav@mail.ru`. Thank you!
+| Method | Link |
+| :--- | :--- |
+| **GitHub Releases** (Direct APK) | [**Download APK →**](https://github.com/devvsid/Speed-Downloader/releases/latest) |
+| **Obtainium** (Auto-Update on Android) | [**Add to Obtainium →**](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.devvsid.speeddownloader%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fdevvsid%2FSpeed-Downloader%22%2C%22author%22%3A%22sid_imp%22%2C%22name%22%3A%22Speed%20Downloader%22%7D) |
 
- - **Bitcoin**: `12isaLkH8nZ4DkFguVFeYrGHqQi7EEgUrM `
- - **USDT TRC20**: `TK79fzUYwRtmANuLjk1Zzhz3hjTaFQbxfg`
- - **Monero**: `48j4Mo7J7t51EeBf35Lpdmehmi9chUwzSXxHrnjpRJ6fPQafPWvSCdFafw3rA5ZRWievfYEDToNso8VppbJf2RVH9cdZmHa`
- - **PayPal**: [paypal.me/YaroslavPronin](https://paypal.me/YaroslavPronin)
- - **YooMoney (ЮMoney)**: `410011738561939`
- - **Patreon**: [patreon.com/YaroslavPronin](https://patreon.com/YaroslavPronin)
- - **Boosty**: [boosty.to/yaroslavpronin/donate](https://boosty.to/yaroslavpronin/donate)
- - **Amazon.com eGift Cards**: just choose your amount and type e-mail `proninyaroslav@mail.ru`
-in the gift card details [smile.amazon.com/gp/product/B004LLIKVU](https://smile.amazon.com/gp/product/B004LLIKVU)
- - **Liberapay**: [![liberapay](https://liberapay.com/assets/widgets/donate.svg)](https://liberapay.com/proninyaroslav/donate)
+- **Releases:** APKs are built and published directly via [GitHub Actions](.github/workflows/android.yml).
+- **Obtainium:** Tap **Add to Obtainium** on your phone to track and install updates automatically.
 
-## 🌍 Translations
+### Why Google Play Protect May Show a Warning
 
-Help translate the app at [Hosted Weblate](https://hosted.weblate.org/engage/download-navi/)
+When installing an APK downloaded directly from GitHub, Google Play Protect may display a **"Harmful app blocked"** warning. This is a known false positive for sideloaded open-source APKs outside the Google Play Store:
 
-![languages](https://hosted.weblate.org/widgets/download-navi/-/multi-auto.svg)
+1. **No Play Store Key Reputation:** APKs released here are signed with this project's own v1/v2/v3 release keystore rather than a Google Play app signing key, so Play Protect's cloud scanner has no Play Store install reputation for the certificate.
+2. **Download Manager & Built-in Browser Capabilities:** Sideloaded apps that run background data-sync foreground services, write to shared storage, embed a WebView, and match the open-source codebase structure of an existing Play Store app (Download Navi) trigger Play Protect's automated heuristic / "fake app" checks even with zero malware, trackers, analytics, or hidden telemetry.
+3. **Full Transparency:** The entire codebase is open source under GPLv3, compiled directly on GitHub Actions from this repository, and uses no obfuscation or external crash-reporting beacons.
 
-## 🎉 Contributors
+**To install:** tap **More details → Install anyway** on the Play Protect prompt, install via **Obtainium**, or sideload with `adb install -r Speed-Downloader-v2.2.apk`.
 
-Please see [CONTRIBUTING.md](CONTRIBUTING.md)
+---
 
-#### Developers
+## Features
 
-* [Yaroslav Pronin](https://github.com/proninyaroslav)
+- **16-Part Parallel Downloads by Default:** Splits supported files into up to 16 connections automatically (adjustable up to 256) with size-aware scaling so you get full speed right away without tweaking settings.
+- **Tuned Network & Disk Pipeline:** HTTP keep-alive connection pooling (`32` max connections), 64 KiB / 256 KiB buffered I/O, 512 KiB TCP receive window (`SO_RCVBUF`) with `TCP_NODELAY`, cached TLS 1.3 session resumption, pre-allocated disk extents, SQLite WAL mode, and 5 simultaneous downloads by default.
+- **Fullscreen & Expanded Piece Progress:** Displays all selected download parts expanded as live filling boxes on queue cards, plus a dedicated fullscreen per-part monitor showing every segment's range, speed, and progress.
+- **Material Design 3 & Pitch Black Mode:** Dark theme by default, true `#000000` Pitch Black AMOLED mode, Light, and Follow System themes, plus Material You dynamic colors on Android 12+ and themed monochrome app icons on Android 13+.
+- **Full Android Compatibility:** Supports Android 4.4 (KitKat) all the way up to modern Android 14/15/16+ with `dataSync` foreground services, updated broadcast receiver flags, and Android 13+ storage/notification permission handling.
+- **Built-in Browser & Controls:** Integrated browser, pause/resume, Wi-Fi/unmetered-only mode, roaming & battery limits, speed cap, MD5/SHA-256 verification, and auto-extraction for `.zip`, `.tar`, `.7z`, `.gz`, `.xz`, and more.
 
-#### Logo
+---
 
-* [Patryk Goworowski](https://github.com/Gowsky)
+## Credits
 
-## Screenshots
+Speed Downloader is a fork of **Download Navi** and retains full credit to the original project and contributors:
 
-![phone](/art/screenshots/phone.png) ![phone dark](/art/screenshots/phone_dark.png) ![tablet](/art/screenshots/tablet.png)
+- **[Download Navi](https://github.com/TachibanaGeneralLaboratories/download-navi)** by **[Yaroslav Pronin](https://github.com/proninyaroslav)** (Tachibana General Laboratories, LLC) — Original codebase and download manager
+- **[Patryk Goworowski](https://github.com/Gowsky)** — Original Download Navi logo
+- **[sid_imp (@devvsid)](https://github.com/devvsid)** — Speed Downloader fork, Material 3 UI, speed tuning, piece-box progress, and Android updates
 
-## 🔒 Privacy Policy
+---
 
-Please see our [privacy policy](PRIVACY.md).
+## Privacy Policy
 
-## 📄 License
+See [PRIVACY.md](PRIVACY.md).
 
-[![Large GPLv3 logo with “Free as in Freedom”](https://www.gnu.org/graphics/gplv3-with-text-136x68.png)](http://www.gnu.org/licenses/gpl-3.0.en.html)
+## License
 
-    Copyright (C) 2018, 2019 Tachibana General Laboratories, LLC
-    Copyright (C) 2018, 2019 Yaroslav Pronin <proninyaroslav@mail.ru>
-    This file is part of Download Navi.
-    Download Navi is free software: you can redistribute it and/or modify
+    Copyright (C) 2018-2022 Tachibana General Laboratories, LLC
+    Copyright (C) 2018-2022 Yaroslav Pronin <proninyaroslav@mail.ru>
+    Copyright (C) 2026 devvsid
+
+    Speed Downloader is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
     the Free Software Foundation, either version 3 of the License, or
     (at your option) any later version.

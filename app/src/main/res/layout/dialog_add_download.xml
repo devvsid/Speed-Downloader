@@ -6,7 +6,7 @@
         <import type="android.view.View" />
         <variable
             name="viewModel"
-            type="com.tachibana.downloader.ui.adddownload.AddDownloadViewModel" />
+            type="com.devvsid.speeddownloader.ui.adddownload.AddDownloadViewModel" />
     </data>
 
     <androidx.core.widget.NestedScrollView
@@ -211,13 +211,13 @@
                     android:checked="@={viewModel.params.unmeteredConnectionsOnly}" />
             </com.google.android.material.internal.FlowLayout>
 
-            <com.tachibana.downloader.ui.customview.ExpansionHeader
+            <com.devvsid.speeddownloader.ui.customview.ExpansionHeader
                 android:id="@+id/expansion_header"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
                 android:padding="8dp"
                 app:expansion_text="@string/download_advanced"
-                app:expansion_expanded="false"
+                app:expansion_expanded="true"
                 app:expansion_textAppearance="@style/TextAppearance.MaterialComponents.Body1"
                 android:background="?attr/dialogRectRipple"
                 android:focusable="true" />
@@ -229,7 +229,7 @@
                 android:orientation="vertical"
                 app:el_duration="5"
                 app:el_parallax="0"
-                app:el_expanded="false">
+                app:el_expanded="true">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -339,7 +339,7 @@
                             app:hintEnabled="false"
                             android:layout_toStartOf="@+id/checksum_clipboard_button">
 
-                            <com.tachibana.downloader.ui.customview.FixHintTextInputEditText
+                            <com.devvsid.speeddownloader.ui.customview.FixHintTextInputEditText
                                 android:id="@+id/checksum"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
@@ -381,7 +381,7 @@
                             android:layout_toStartOf="@+id/referer_clipboard_button"
                             app:hintEnabled="false">
 
-                            <com.tachibana.downloader.ui.customview.FixHintTextInputEditText
+                            <com.devvsid.speeddownloader.ui.customview.FixHintTextInputEditText
                                 android:id="@+id/referer"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"

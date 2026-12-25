@@ -1,3 +1,12 @@
+Version 2.2 - Speed Downloader (2026-12-25)
+===========================================
+
+ * Material Design 3 UI with Dark theme by default, Pitch Black (#000000) AMOLED mode, Light, Follow System, and Material You dynamic colors (Android 12+)
+ * Out-of-the-box speed tuning: 16-part parallel downloads by default (up to 256), size-aware part scaling, HTTP keep-alive connection pooling (32 max connections), 512 KiB TCP receive window, TLS 1.3 session caching, SQLite WAL mode, and 5 active downloads
+ * Live torrent-style piece progress boxes on queue cards plus dedicated Fullscreen Parts viewer (FullscreenPiecesActivity) with per-part range, speed, and progress
+ * Android 4.4 to 14/15/16+ support, updated notification & scoped storage permissions (maxSdkVersion="32"), hardened WebView and network security settings, and cleaned manifest filters
+ * Documented Google Play Protect sideloading false-positive behavior for direct GitHub APK releases
+
 Version 1.6.2 (2022-03-15)
 ==========================
 

@@ -4,13 +4,13 @@
 
     <data>
         <import type="android.view.View"/>
-        <import type="com.tachibana.downloader.core.utils.BindingAdapterUtils" />
-        <import type="com.tachibana.downloader.ui.details.DownloadDetailsInfo" />
-        <import type="com.tachibana.downloader.core.model.data.StatusCode" />
+        <import type="com.devvsid.speeddownloader.core.utils.BindingAdapterUtils" />
+        <import type="com.devvsid.speeddownloader.ui.details.DownloadDetailsInfo" />
+        <import type="com.devvsid.speeddownloader.core.model.data.StatusCode" />
 
         <variable
             name="viewModel"
-            type="com.tachibana.downloader.ui.details.DownloadDetailsViewModel" />
+            type="com.devvsid.speeddownloader.ui.details.DownloadDetailsViewModel" />
     </data>
 
     <androidx.core.widget.NestedScrollView
@@ -197,9 +197,24 @@
                     android:id="@+id/num_pieces"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginBottom="8dp"
                     android:text="@{String.valueOf(viewModel.info.downloadInfo.numPieces)}"
                     style="@style/TextAppearance.MaterialComponents.Body1" />
+
+                <com.devvsid.speeddownloader.ui.customview.PieceProgressView
+                    android:id="@+id/piece_progress_grid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/open_fullscreen_pieces"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:text="@string/fullscreen_parts"
+                    app:icon="@drawable/ic_fullscreen_24dp" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -234,7 +249,7 @@
                         app:hintEnabled="false"
                         android:layout_toStartOf="@+id/checksum_clipboard_button">
 
-                        <com.tachibana.downloader.ui.customview.FixHintTextInputEditText
+                        <com.devvsid.speeddownloader.ui.customview.FixHintTextInputEditText
                             android:id="@+id/checksum"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
